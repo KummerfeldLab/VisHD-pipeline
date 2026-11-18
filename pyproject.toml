@@ -16,5 +16,5 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-# For the cluster, swap in: vishd = { git = "ssh://git@github.com/KummerfeldLab/VisHD.git", branch = "core" }
+# For the cluster, swap in: vishd = { git = "ssh://git@github.com/KummerfeldLab/VisHD.git", branch = "core-pkg" }
 vishd = { path = "../VisHD", editable = true }
