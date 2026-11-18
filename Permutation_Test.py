@@ -3,7 +3,8 @@ import multiprocessing as mp
 import numpy as np
 import polars as pl
 import scipy
-from VisHD import SEAC, blade, local
+from VisHD import SEAC, blade
+import local
 from scipy.spatial import cKDTree
 
 

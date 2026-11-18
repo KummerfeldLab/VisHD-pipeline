@@ -4,7 +4,8 @@ import numpy as np
 import polars as pl
 import scipy
 from scipy.spatial import KDTree
-from VisHD import SEAC, local
+from VisHD import SEAC
+import local
 
 
 def read_basedata(sampledir):

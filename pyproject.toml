@@ -1,0 +1,20 @@
+[project]
+name = "vishd-pipeline"
+version = "0.1.0"
+description = "SEAC hotspot permutation pipeline for Visium HD, run on Slurm via submitit"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "polars",
+    "pyarrow",
+    "scipy",
+    "submitit",
+    "vishd",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# For the cluster, swap in: vishd = { git = "ssh://git@github.com/KummerfeldLab/VisHD.git", branch = "core" }
+vishd = { path = "../VisHD", editable = true }

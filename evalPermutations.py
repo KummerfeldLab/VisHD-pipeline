@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 import polars as pl
-from VisHD import local
+import local
 
 
 def evalPermutations():

@@ -4,7 +4,8 @@ import datetime
 from zoneinfo import ZoneInfo
 import time
 from pathlib import Path
-from VisHD import local, SEAC
+from VisHD import SEAC
+import local
 import VisHD.Visualize as viz
 import scipy
 import gc
@@ -215,7 +216,12 @@ def collate(jobinfo):
 
 
 def make_annotated_image(
-    samplename, gene_list, collated_dir, img_outdir, positions_dir=POSITIONS_DIR
+    samplename,
+    gene_list,
+    collated_dir,
+    img_outdir,
+    positions_dir=POSITIONS_DIR,
+    spaceranger_dir=local.spaceranger_outputs_dir,
 ):
     threshold = 100
     positions_filename = positions_dir / f"{samplename}_bladed.parquet"
@@ -257,7 +263,7 @@ def make_annotated_image(
 
     print("\nImaging", end=" ")
     viz.make_multi_annotated_image(
-        samplename, joined, bcs, colors=viz.COLORS, outdir=img_outdir
+        samplename, joined, bcs, spaceranger_dir, colors=viz.COLORS, outdir=img_outdir
     )
     print("Done", end="\n\n")
 
@@ -458,6 +464,7 @@ def run_pipeline(
                 collated_dir,
                 image_dir,
                 positions_dir,
+                spaceranger_dir,
             )
             jobs.append(job)
     _ = [job.wait() for job in jobs]

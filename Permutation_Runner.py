@@ -1,7 +1,8 @@
 import sys
 from pathlib import Path
 
-from VisHD import Permutation_Test, local
+import local
+import Permutation_Test
 
 snames = [x.name.split("_bladed")[0] for x in local.bladed_d.iterdir()]
 results_dir = Path.home() / "All Projects/Adipose/MaxMinSEAC/PermutationOutput"
