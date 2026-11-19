@@ -123,7 +123,7 @@ def permute_sample(runinfo):
 def make_gene_count_table(
     samples,
     longformdir,
-    gene_dict=GENE_DICT,
+    gene_dict,
     positions_dir=POSITIONS_DIR,
     spaceranger_dir=local.spaceranger_outputs_dir,
 ):
