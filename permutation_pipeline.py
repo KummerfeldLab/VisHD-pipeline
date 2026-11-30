@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import time
 from pathlib import Path
 from VisHD import SEAC
-import local
+from VisHD_pipeline import local
 import VisHD.Visualize as viz
 import scipy
 import gc
@@ -56,6 +56,7 @@ def permute_sample(runinfo):
     count_table = runinfo["count_table"]
     perms_per_run = runinfo.get("perms_per_run", PERMS_PER_RUN)
     positions_dir = runinfo.get("positions_dir", POSITIONS_DIR)
+    gene_dict = runinfo["gene_dict"]
     start = runnum * perms_per_run
     end = start + perms_per_run
     threshold = 100
@@ -86,7 +87,7 @@ def permute_sample(runinfo):
     # lookup how many SEAC gene hits are in the sample for each category
     nhits = {
         category: count_table.filter(pl.col("category").eq(category))[samplename].item()
-        for category in SEAC.SEAC.keys() # eliminates 'Other' if it still exists in table
+        for category in gene_dict.keys() # eliminates 'Other' if it still exists in table
     }
 
     # Main Loop 
@@ -138,7 +139,7 @@ def make_gene_count_table(
         pos = pl.read_parquet(positions_dir / f"{sampledir.name}_bladed.parquet")
 
         # Create a long form table
-        print(f"\t{timestamp()} {samplename}: Reformatting")
+        print(f"\t{timestamp()} {samplename}: Reformatting into longform")
         row, col, count = scipy.sparse.find(adata.X)
         df = pl.DataFrame(
             {
@@ -152,6 +153,7 @@ def make_gene_count_table(
         long_form = df.select(pl.exclude("nreads").repeat_by("nreads").explode())
 
         # Save long form barcodes
+        print("\tSaving a list of barcodes")
         long_form.select("barcode").write_parquet(longformdir / f"{samplename}.parquet")
 
         # Build a dynamic when expression
@@ -160,6 +162,7 @@ def make_gene_count_table(
             for k, v in gene_dict.items()
         )
 
+        print("\tCounting SEAC genes")
         category_counts = long_form.select(
             when_expr.fill_null(pl.lit("Other")).alias("category")
         )["category"].value_counts()
@@ -217,7 +220,7 @@ def collate(jobinfo):
 
 def make_annotated_image(
     samplename,
-    gene_list,
+    gene_dict,
     collated_dir,
     img_outdir,
     positions_dir=POSITIONS_DIR,
@@ -228,6 +231,7 @@ def make_annotated_image(
     print(f"{timestamp()} Reading positions data from {positions_filename}", flush=True)
     pos = pl.read_parquet(positions_filename)
     pos = pos.filter(pl.col("MaxMin").le(threshold), pl.col("blade").eq(0))
+    pos = pos.with_columns(pl.col("EMC").alias("Extra_Cellular_Matrix"))
     print(f"{timestamp()} Positions file has columns {pos.columns}", flush=True)
 
     collated_f = collated_dir / f"{samplename}.parquet"
@@ -253,7 +257,7 @@ def make_annotated_image(
     hotspot_coords = hotspots_pos.select("array_row", "array_col").to_numpy()
 
     # Find closest category read for each hotspot
-    for category in gene_list:
+    for category in gene_dict:
         print(category, end=" ")
         category_pos = joined.filter(pl.col(category).eq(0))
         category_coords = category_pos.select("array_row", "array_col").to_numpy()
@@ -362,11 +366,15 @@ def run_pipeline(
     log_dir = projectroot / "logs"
     log_dir.mkdir(exist_ok=True)
 
+    permute_log_dir = log_dir / "permutation"
+    permute_log_dir.mkdir(exist_ok=True)
+
     for sample in samples:
         (projectroot / sample).mkdir(exist_ok=True)
 
     # Instantiate Job executor
-    executor = submitit.AutoExecutor(folder=log_dir)
+#   executor = submitit.AutoExecutor(folder=log_dir)
+    executor = submitit.AutoExecutor(folder=projectroot)
     executor.update_parameters(
         slurm_account=slurm_account, mem_gb=mem_gb, slurm_time=count_table_time
     )
@@ -389,7 +397,9 @@ def run_pipeline(
         )
         job.wait()
         print(timestamp(), "count table finished")
-    count_table = pl.read_parquet(projectroot / "count_table.parquet")
+        count_table = job.result()
+    else:
+        count_table = pl.read_parquet(projectroot / "count_table.parquet")
     print(count_table)
 
     # Create  Dictionary of Run Data
@@ -404,14 +414,18 @@ def run_pipeline(
                 "perms_per_run": perms_per_run,
                 "positions_dir": positions_dir,
                 "permute_all_samples": permute_all_samples,
+                "gene_dict": gene_dict,
             }
             runs.append(perm_d)
 
     # Make Permutations for Each Sample
+    executor = submitit.AutoExecutor(folder=permute_log_dir)
     print(timestamp(), "Permuting Samples")
     executor.update_parameters(
+        slurm_account = slurm_account,
         name="VisHDPermute",
         slurm_job_name="VisHDPermute",
+        mem_gb=mem_gb,
         slurm_time=permute_time,
         cpus_per_task=permute_cpus,
     )
