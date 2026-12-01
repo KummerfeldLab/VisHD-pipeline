@@ -2,7 +2,7 @@ projectroot: /scratch.global/will4379/permutation_20261201
 n_runs: 50
 perms_per_run: 100
 keep_logs: true
-positions: ~/All Projects/Adipose/Annotations 
+positions: /users/6/will4379/All Projects/Adipose/260605 BigSim/TissuePositions260709 
 spaceranger: /projects/standard/lniedern/shared/MacAnderson/mythili_visium_spaceranger/
 
 samples:
