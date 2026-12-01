@@ -1,17 +1,18 @@
 from VisHD import SEAC
-import permutation_pipeline as pp
+from VisHD_pipeline import permutation_pipeline as pp
+from pathlib import Path
 import polars as pl
 
 configfile: "config.yaml"
-ROOT = config["projectroot"]
+ROOT = Path(config["projectroot"])
 SAMPLES = config["samples"]
 PPR = config["perms_per_run"]
 RUNS = range(config["n_runs"])
 GENES = SEAC.newSEAC
-COLLATED = f"{ROOT}/collated"
-IMAGES = f"{ROOT}/images"
-POSITIONS = config["positions"]
-SPACERANGER = config["spaceranger"]
+COLLATED = ROOT / "collated"
+IMAGES = ROOT / "images"
+POSITIONS = Path(config["positions"])
+SPACERANGER = Path(config["spaceranger"])
 
 rule all:
     input: expand(f"{ROOT}/images/{{sample}}.png", sample=SAMPLES)
