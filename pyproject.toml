@@ -8,6 +8,8 @@ dependencies = [
     "polars",
     "pyarrow",
     "scipy",
+    "snakemake>=9.27.2",
+    "snakemake-executor-plugin-slurm>=2.8.0",
     "submitit",
     "vishd",
 ]
@@ -21,4 +23,5 @@ packages = ["src/VisHD_pipeline"]
 
 [tool.uv.sources]
 # For the cluster, swap in: vishd = { git = "ssh://git@github.com/KummerfeldLab/VisHD.git", branch = "core-pkg" }
+#vishd = { git = "ssh://git@github.com/KummerfeldLab/VisHD.git", branch = "core-pkg" }
 vishd = { path = "../VisHD", editable = true }
