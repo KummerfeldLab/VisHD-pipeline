@@ -343,6 +343,15 @@ def run_pipeline(
         permute each sample's own gene categories only.
     """
     # Create Permuation Output Directories
+    print(timestamp(), "beginning permutation run")
+    print("samples:", samples)
+    print("Genes:")
+    for k,v in gene_dict.items():
+        print(f"\t{k}: {v}")
+    if permute_all_samples:
+        print("Permuting over all samples")
+    else:
+        print("Permuting sample by sample")
     print(timestamp(), "creating directories")
     if projectroot is None:
         username = getpass.getuser()
