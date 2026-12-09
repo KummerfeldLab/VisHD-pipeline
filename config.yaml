@@ -1,0 +1,19 @@
+# Directory holding all pipeline products (collated/, images/, ...)
+projectroot: /scratch.global/CHANGE_ME/permutation_YYYYMMDD
+
+# Name of a gene panel dict in VisHD.SEAC, e.g. SEAC, newSEAC, old_SEAC
+gene_panel: newSEAC
+
+samples:
+  - H1-QYNNNRX_A1
+  - H1-QYNNNRX_D1
+  - H1-TMNBZ4N_A1
+  - H1-TMNBZ4N_D1
+  - H1-TQXC9QB_A1
+  - H1-TQXC9QB_D1
+  - H1-HDMGRMD_A1
+  - H1-HDMGRMD_D1
+
+# Optional overrides; default to the paths in src/VisHD_pipeline/local.py
+# positions_dir: /path/to/bladed
+# spaceranger_dir: /path/to/spaceranger_outputs
