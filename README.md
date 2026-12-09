@@ -6,4 +6,4 @@ Until UMNPMSEAC is fully realized, the near-term requirements of investigators n
 
 I am also rewriting the piepline around Snakemake instead of submitit.
 
-You can try it yourself using the snakemake commands, but the snakemake conversion is a work-in-progress
+You can try it yourself using the command snakemake --profile profiles/slurm, but the snakemake conversion is a work-in-progress
