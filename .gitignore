@@ -2,3 +2,4 @@ local.py
 __pycache__/
 .venv/
 .snakemake/
+.ipynb_checkpoints/
