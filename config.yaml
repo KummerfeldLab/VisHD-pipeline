@@ -1,7 +1,9 @@
-# Directory holding all pipeline products (collated/, images/, ...)
-projectroot: /scratch.global/CHANGE_ME/permutation_YYYYMMDD
-
-# Name of a gene panel dict in VisHD.SEAC, e.g. SEAC, newSEAC, old_SEAC
+projectroot: /scratch.global/will4379/permutation_20261201
+n_runs: 50
+perms_per_run: 100
+keep_logs: true
+positions: /users/6/will4379/All Projects/Adipose/260605 BigSim/TissuePositions260709 
+spaceranger: /projects/standard/lniedern/shared/MacAnderson/mythili_visium_spaceranger/
 gene_panel: newSEAC
 
 samples:
@@ -14,6 +16,7 @@ samples:
   - H1-HDMGRMD_A1
   - H1-HDMGRMD_D1
 
-# Optional overrides; default to the paths in src/VisHD_pipeline/local.py
-# positions_dir: /path/to/bladed
-# spaceranger_dir: /path/to/spaceranger_outputs
+default-resources:
+  slurm_account: lneidern
+  mem_mb: 64000
+  runtime: 30

@@ -2,7 +2,7 @@ executor: slurm
 jobs: 100
 retries: 1
 latency-wait: 60
-default-resources:
+default_resources:
   slurm_account: lniedern
   mem_mb: 64000
   runtime: 30
