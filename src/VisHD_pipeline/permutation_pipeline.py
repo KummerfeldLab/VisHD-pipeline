@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import time
 from pathlib import Path
 from VisHD import SEAC
-from VisHD_pipeline import local
+#from VisHD_pipeline import local
 import VisHD.Visualize as viz
 import scipy
 import gc
@@ -40,7 +40,8 @@ class PHASE(Enum):
 
 GENE_DICT = SEAC.SEAC
 PERMS_PER_RUN = 100
-POSITIONS_DIR = local.bladed_d
+POSITIONS_DIR = None
+SPACERANGER = None
 
 
 def timestamp():
@@ -126,7 +127,7 @@ def make_gene_count_table(
     longformdir,
     gene_dict,
     positions_dir=POSITIONS_DIR,
-    spaceranger_dir=local.spaceranger_outputs_dir,
+    spaceranger_dir=SPACERANGER,
 ):
     """Reads each sample in `samples`, and returns a sample counting the number
     of genes in the values of each key of gene_dict as well as the number of non-category genes.
@@ -224,7 +225,7 @@ def make_annotated_image(
     collated_dir,
     img_outdir,
     positions_dir=POSITIONS_DIR,
-    spaceranger_dir=local.spaceranger_outputs_dir,
+    spaceranger_dir=SPACERANGER,
 ):
     threshold = 100
     positions_filename = positions_dir / f"{samplename}_bladed.parquet"
@@ -278,7 +279,7 @@ def run_pipeline(
     projectroot=None,
     scratch_root=Path("/scratch.global"),
     positions_dir=POSITIONS_DIR,
-    spaceranger_dir=local.spaceranger_outputs_dir,
+    spaceranger_dir=SPACERANGER,
     n_runs=50,
     perms_per_run=PERMS_PER_RUN,
     n_lowest=50,
